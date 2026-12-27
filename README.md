@@ -4,6 +4,8 @@
 
 A studio portfolio for interiors, with lazy-loaded projects and a panoramic viewer.
 
+![Sketchomes preview](docs/preview.jpg)
+
 ## Getting started
 
 Use Bun 1.5 and Node.js 22.12 or newer.
