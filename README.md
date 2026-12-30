@@ -1,82 +1,22 @@
-# Sketchomes Website (Angular)
+# Sketchomes
 
-Production website for Sketchomes, an interior design studio focused on residential and commercial spaces.
+![Angular](https://img.shields.io/badge/Angular-17425B?style=flat) ![Three.js](https://img.shields.io/badge/Three.js-16685F?style=flat) ![Tailwind](https://img.shields.io/badge/Tailwind-474779?style=flat) ![Bun](https://img.shields.io/badge/Bun-774654?style=flat)
 
-## Stack
+A studio portfolio for interiors, with lazy-loaded projects and a panoramic viewer.
 
-- Angular 21 standalone components
-- Angular Router with lazy-loaded routes
-- Tailwind CSS 4
-- Three.js for interactive 360 viewer
+![Sketchomes preview](docs/preview.jpg)
 
-## Quick start
+## Getting started
 
-```bash
-npm install
-npm start
+Use Bun 1.5 and Node.js 22.12 or newer.
+
+```sh
+bun install --frozen-lockfile
+bun run start
 ```
 
-Open `http://localhost:4200`.
+Open http://localhost:4200. Page routes live in `src/app/app.routes.ts`. The 360° viewer uses `src/assets/images/render.webp`.
 
-Build for production:
+Before deploying to another domain, update canonical and social links in `src/index.html`, `src/app/services/seo.service.ts`, `public/sitemap.xml` and `public/robots.txt`.
 
-```bash
-npm run build
-```
-
-## Project structure
-
-- `src/app/pages/` route pages (`home`, `about`, `services`, `projects`, `contact`, `inquiry`, `not-found`)
-- `src/app/components/` reusable sections (`navbar`, `hero`, `about`, `photo-sphere`, `info`, `project-type`, `footer`)
-- `src/app/services/seo.service.ts` runtime SEO/meta updater
-- `src/assets/images/` optimized image assets (WebP)
-- `public/robots.txt` and `public/sitemap.xml` for crawler guidance
-
-## SEO improvements implemented
-
-- Strong base metadata in `src/index.html`:
-  - title, description, keywords, robots, canonical
-  - Open Graph and Twitter card tags
-  - `LocalBusiness` JSON-LD structured data
-- Per-page dynamic SEO via `SeoService`:
-  - unique page title/description/canonical
-  - OG + Twitter tags updated on route change
-  - `noindex` set for not-found page
-- Crawl files:
-  - `robots.txt` points to sitemap
-  - `sitemap.xml` includes all public routes
-
-## Image optimization work
-
-- Converted all remaining JPG UI assets to WebP:
-  - `bbg`, `commercial-s`, `hospitality-s`, `render`, `residential-s`, `retail-s`, `seo-bg`
-- Updated all app references from `.jpg` to `.webp`
-- Removed replaced JPG files from `src/assets/images/`
-- Added explicit width/height on major images to reduce CLS risk
-
-## 360 viewer notes
-
-- Panorama rendering is tuned for smoother/softer output:
-  - processed texture via canvas filter (brightness/contrast/saturation tuning)
-  - mipmap filtering and capped anisotropy
-  - viewport + DPR handling for stability
-- Uses `src/assets/images/render.webp` as source panorama.
-
-## Performance notes
-
-- Routes are lazy-loaded via `loadComponent` in `src/app/app.routes.ts`
-- Home page defers heavy sections (`@defer`) for faster initial paint
-- Scroll restoration enabled in router config
-
-## Scripts
-
-- `npm start` - dev server
-- `npm run build` - production build
-- `npm run test` - unit tests
-
-## Deployment checklist
-
-- Replace `https://sketchomes.in` if deploying to another domain:
-  - `src/index.html` canonical + OG + Twitter + JSON-LD URLs
-  - `public/sitemap.xml`
-  - `public/robots.txt`
+Run `bun run build` to create a production build.

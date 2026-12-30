@@ -27,6 +27,7 @@ export class NavbarComponent {
     this.navState = !this.navState;
   }
 
+  @HostListener('document:keydown.escape')
   closeNav() {
     this.navState = true;
   }
